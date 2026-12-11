@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-064514-801C-BrownMolSubtreeRootsOuterBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite tree $T$ of order $n$, let $s_k(T)$ count the $k$-vertex subsets of $T$ that induce connected subgraphs. Define its subtree polynomial by\n$$\\Phi_T(x)=\\sum_{k=1}^{n}s_k(T)x^k.$$\n\nDoes the following inequality hold for every finite tree $T$ of order $n\\ge 2$ and every $z\\in\\mathbb{C}$ satisfying $\\Phi_T(z)=0$?\n$$\\left|z+\\frac{1}{2}\\right|\\le \\frac{1}{2}+(n-1)^{1/(n-1)}.$$",
+          "title": "Brown and Mol’s Outer Bound for Subtree Roots",
+          "value": "This question asks for a disk containing all subtree roots, centered at negative one half and with radius depending on the number of vertices. This disk is contained in the order dependent disk centered at the origin from the preceding conjecture."
+        },
+        "zh": {
+          "statement": "对一棵有 $n$ 个顶点的有限树 $T$，记 $s_k(T)$ 为诱导出连通子图的 $k$ 元顶点子集数。定义其子树多项式为\n$$\\Phi_T(x)=\\sum_{k=1}^{n}s_k(T)x^k.$$\n\n问对每棵满足 $n\\ge 2$ 的有限树 $T$ 和每个满足 $\\Phi_T(z)=0$ 的复数 $z\\in\\mathbb{C}$，下式是否恒成立？\n$$\\left|z+\\frac{1}{2}\\right|\\le \\frac{1}{2}+(n-1)^{1/(n-1)}.$$",
+          "title": "Brown 与 Mol 提出的子树多项式根的平移外界",
+          "value": "本题询问是否能把所有子树根限制在以负二分之一为圆心、半径随树的顶点数而变的圆盘内。该圆盘包含于论文前一条猜想中以原点为圆心的相应圆盘。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jason I. Brown",
+          "Lucas Mol"
+        ],
+        "locator": "The upper inequality in Conjecture Four dot Two, Section Four, page fourteen. The subtree polynomial is defined in Section One, page one.",
+        "path": "README.md",
+        "prior_credit": "Brown and Mol state this outer bound as part of their annulus conjecture and report checking the annulus through order eighteen. TrureTuring refutes the full annulus conjecture using a root that violates the inner bound.",
+        "revision": "5ef87abcec9d4da3ccf543a5f394f8f43d5f989a",
+        "sha256": "ab5860748538552460c88ceeac1407a7367ce455c9f85250cbdc6d5db71f96c5"
+      },
+      "state": "preparing",
+      "target_digest": "1c9015265b1dda3e16dec877babe190d6b57ed7571e82559110f0bce19dba0d7"
+    }
+  }
 }

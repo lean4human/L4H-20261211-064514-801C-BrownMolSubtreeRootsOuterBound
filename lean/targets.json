@@ -24,6 +24,30 @@
           "value": "本题询问是否能把所有子树根限制在以负二分之一为圆心、半径随树的顶点数而变的圆盘内。该圆盘包含于论文前一条猜想中以原点为圆心的相应圆盘。"
         }
       },
+      "review": {
+        "boundary_cases": "n=2 时 m=1，二顶点单边树的根 −2 取到半径 3/2。每棵树都有根 0，其平移模长为 1/2。闭圆盘边界由 ≤ 纳入。",
+        "correspondence": {
+          "conclusion": "复范数给出相对于 −1/2 的距离，半径为 1/2 加上 n−1 的正实 (n−1) 次方根。",
+          "correspondence": "冻结登记的双语陈述显示公式相同。英文陈述和假设见冻结 README，登记 Lean 字段与冻结 Target.lean 逐字节一致。有限子集、连通性、求值前提和实数半径均与右侧分支对应。",
+          "definitions": "第 1 节第 1 页按阶数计数连通诱导子图。冻结目标把每个非空连通诱导顶点集 s 计入一次 X^|s|。https://arxiv.org/pdf/1810.08655v1#page=1",
+          "hypotheses": "V 有限，G 是 V 上的无向简单树，n=Fintype.card V≥2，z 为任一满足 Φ_T(z)=0 的复数。",
+          "reviewer": "site-review-qphxkLHpZuxJlvVKUKeivdIULPv4MliG4YT0mARbl4A",
+          "scope": "登记单独提出原猜想的外界，沿用作者的完整量词。论文定理 2.5 给出统一的原点圆盘界，猜想 4.1 给出由本目标蕴含的阶数相关原点圆盘界。TrureTuring 引文完整否证环域及其内界分支。外界的完整结论超出这些已核实结果的适用范围。https://arxiv.org/pdf/1810.08655v1#page=8 https://arxiv.org/pdf/1810.08655v1#page=13 https://arxiv.org/pdf/1810.08655v1#page=14 https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S3/Combinatorics/Graph/SubtreePolynomial/BrownMolConjecture42Refutation.lean#L848-L859",
+          "source_statement": "Brown 与 Mol 的 arXiv:1810.08655v1 第 4 节第 14 页猜想 4.2 提出 1/2 ≤ |z+1/2| ≤ 1/2+(n−1)^(1/(n−1))，其中 T 是 n≥2 阶的树，z 是任一子树根。https://arxiv.org/pdf/1810.08655v1#page=14"
+        },
+        "dependencies": "冻结目标直接导入 Mathlib，使用有限类型、有限集合、简单图连通性、复多项式求值、复范数和 Real.rpow。TrureTuring 在独立文件中通过矩形上的 Rouché 定理和精确高斯整数证书定位内界反例。此次为固定原件的静态来源与命题核对。",
+        "domains": "Fintype V 建模有限顶点域，SimpleGraph V 建模简单无向图。多项式及其求值使用 ℂ，顶点数和子集阶数使用 ℕ，范数及半径使用 ℝ。",
+        "evidence": {
+          "audit_sha256": "dcae6c5d30853bd8f2a3f1b75a845db94c79ed274882ea288dec5f6946d68307",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1f9cc2c8bdebf4f1248de2790d0845584d3f0a43cdfcf0b8278f526ceda5bb0c"
+        },
+        "nonvacuity": "所有 n≥2 都有路径树，所有这类树的多项式均有根 0，二顶点树还提供一个非零等号根。",
+        "preparer": "site-publication-5ef87abcec9d4da3ccf543a5f394f8f43d5f989a",
+        "reviewer": "site-review-qphxkLHpZuxJlvVKUKeivdIULPv4MliG4YT0mARbl4A",
+        "source_sha256": "ab5860748538552460c88ceeac1407a7367ce455c9f85250cbdc6d5db71f96c5",
+        "target_digest": "1c9015265b1dda3e16dec877babe190d6b57ed7571e82559110f0bce19dba0d7"
+      },
       "source": {
         "authors": [
           "Jason I. Brown",
@@ -35,7 +59,7 @@
         "revision": "5ef87abcec9d4da3ccf543a5f394f8f43d5f989a",
         "sha256": "ab5860748538552460c88ceeac1407a7367ce455c9f85250cbdc6d5db71f96c5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1c9015265b1dda3e16dec877babe190d6b57ed7571e82559110f0bce19dba0d7"
     }
   }

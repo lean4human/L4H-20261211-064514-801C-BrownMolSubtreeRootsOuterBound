@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "空图和单顶点图均被后续阶数前提排除。二顶点单边图符合两项前提。",
+      "clause": "finite-tree",
+      "conclusion": "定理的图对象覆盖原文所说的有限树。",
+      "definitions": "SimpleGraph 的邻接关系对称且无自环。G.IsTree 表示连通且无环。",
+      "dependencies": "Mathlib 的 Fintype、SimpleGraph 和 IsTree。",
+      "hypotheses": "G.IsTree 是进入结论的前提。后续基数前提与同一个 V 绑定。",
+      "nonvacuity": "取两个顶点和连接它们的一条边即有实例。",
+      "quantifiers": "任取带 Fintype 实例的顶点类型 V，再任取其上的简单图 G。",
+      "scope_and_credit": "作者在猜想 4.2 中使用同一类有限树。https://arxiv.org/pdf/1810.08655v1#page=1 https://arxiv.org/pdf/1810.08655v1#page=14",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=2 得自然数差 n−1=1，也使后续实数指数的分母正好为 1。",
+      "clause": "order-at-least-two",
+      "conclusion": "原文与目标均覆盖所有 n≥2。",
+      "definitions": "Fintype.card V 对顶点类型取基数，等于原文的阶数 n。",
+      "dependencies": "Fintype.card 和自然数序。",
+      "hypotheses": "下界是含等号的 2 ≤ Fintype.card V。",
+      "nonvacuity": "任一 n≥2 均有该阶的路径树。",
+      "quantifiers": "每棵已量化的树使用其自身的顶点数。",
+      "scope_and_credit": "n≤18 是 Brown 与 Mol 报告的检查范围。猜想 4.2 保留全称阶数量词。https://arxiv.org/pdf/1810.08655v1#page=14",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集被 Connected 排除，每个单点集都连通，整棵树的顶点集也连通。",
+      "clause": "connected-induced-subsets",
+      "conclusion": "Fintype.ofFinite 遍历有限子类型，同一顶点集出现一次，符合 s_k(T) 的计数对象。",
+      "definitions": "Finset V 表示顶点子集，G.induce 用原图在该集合上的邻接关系。Connected 包括顶点类型非空，连通性亦在诱导子图内部判断。",
+      "dependencies": "Finset、SimpleGraph.induce、SimpleGraph.Connected、Fintype.ofFinite。",
+      "hypotheses": "G 固定为被量化的树，取该树上的诱导子图。",
+      "nonvacuity": "每棵符合前提的树至少贡献 n 个单点项。",
+      "quantifiers": "对给定 G 遍历所有满足连通性的有限顶点子集。",
+      "scope_and_credit": "以顶点子集计数，与布朗和莫尔引言中的连通诱导子图定义一致。https://arxiv.org/pdf/1810.08655v1#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "常数项为 0。树的整顶点集贡献唯一的 X^n，对 n=2 得 2X+X²。",
+      "clause": "subtree-polynomial",
+      "conclusion": "有限和在 ℂ[X] 中给出原始子树多项式 Φ_T。",
+      "definitions": "单项式 X 的次数取 s.val.card。合并同次项后，X^k 的系数是 s_k(T) 在 ℂ 中的值。",
+      "dependencies": "Polynomial ℂ、Polynomial.X、Finset.card 和有限和。",
+      "hypotheses": "非空性和 V 的有限性保证每个指数都在 1 到 n 之间。",
+      "nonvacuity": "一次项系数为 n≥2，多项式有实际根 0。",
+      "quantifiers": "每个符合条件的子集 s 为同一多项式贡献一项。",
+      "scope_and_credit": "指数和计数权重对应第 1 页定义。https://arxiv.org/pdf/1810.08655v1#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "常数项为 0，故允许 z=0，此时平移模长为 1/2。",
+      "clause": "complex-roots",
+      "conclusion": "对所有满足求值等式的 z 断言外界。",
+      "definitions": "Polynomial.eval 在前面的同一个子树多项式上代入该 z。",
+      "dependencies": "复数域、Polynomial.eval 和零元。",
+      "hypotheses": "结论以 subtreePolynomial.eval z = 0 为前提。",
+      "nonvacuity": "二顶点树的多项式 2X+X² 同时具有根 0 与 −2。",
+      "quantifiers": "∀ z : ℂ 对任意复数 z 量化。",
+      "scope_and_credit": "与猜想 4.2 中对任意子树根的约束一致。https://arxiv.org/pdf/1810.08655v1#page=14",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "z=0 满足不等式。n=2 时半径为 3/2，二顶点树的根 −2 达到等号。",
+      "clause": "translated-outer-radius",
+      "conclusion": "‖z + 1/2‖ ≤ 1/2 + (n−1)^(1/(n−1))，与原右侧不等式方向、平移和指数一致。",
+      "definitions": "m 是自然数差 n−1 转成实数的值。m≥1 时 Real.rpow m (1/m) 表示所需的正实幂。复范数为模长，加 1/2 对应圆心 −1/2。",
+      "dependencies": "复范数、自然数到实数的强制转换、实数除法和 Real.rpow。",
+      "hypotheses": "n≥2 保证自然数减法等于通常整数差，并保证实数分母为正。",
+      "nonvacuity": "n=2 的等号根检验了闭边界。规模 206 的已知内界反例也在外圆盘内部。",
+      "quantifiers": "对每个已经满足求值为零前提的复数 z 应用同一闭圆盘条件，其半径由该树的阶数确定。",
+      "scope_and_credit": "Brown 与 Mol 写出了这一全称外界。登记选取猜想 4.2 的右侧分支，保留其阶数和根的范围。TrureTuring 的已引见证推翻左侧分支及完整环域条件。https://arxiv.org/pdf/1810.08655v1#page=14 https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S3/Combinatorics/Graph/SubtreePolynomial/BrownMolConjecture42Refutation.lean#L848-L859",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1f9cc2c8bdebf4f1248de2790d0845584d3f0a43cdfcf0b8278f526ceda5bb0c",
+  "repository": "lean4human/L4H-20261211-064514-801C-BrownMolSubtreeRootsOuterBound",
+  "reviewer_operation": "site-review-qphxkLHpZuxJlvVKUKeivdIULPv4MliG4YT0mARbl4A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "本评审对应 L4H-20261211-064514-801C-BrownMolSubtreeRootsOuterBound 的冻结版本。16 页原始 PDF 首页确认作者 Jason I. Brown、Lucas Mol 和版本 arXiv:1810.08655v1 [math.CO] 19 Oct 2018。PDF 和版式转录的 SHA-256 与来源索引一致，从 PDF 重新提取的版式文本与随包转录逐字节相同。登记第一条引文准确定位第 14 页猜想 4.2 的右侧不等式，第二条准确定位第 1 页对连通诱导子图的计数与生成多项式。作者报告核对了 n≤18 的完整环域。冻结题目直接选取作者写出的外界分支，对所有 n≥2 保留原量词。https://arxiv.org/pdf/1810.08655v1#page=1 https://arxiv.org/pdf/1810.08655v1#page=14\n\n登记第三条引文及 priorCredit 的原件缺口现已补齐。补件的 URL 与登记一致，固定提交 5f1bb01d92f79c036c93b564d2a7931573620ef4 所附文件的 SHA-256 为 1bdc8a85e62c8dfbe9835e4353a9720eb5cc505851592c6c50131e27e875d2fd，与清单一致。第 40–57 行按同样的连通诱导顶点集求和，并陈述由内界及外界组成的合取。第 61–75、117–166 行给出一棵有 41 个分支、每支一个中心和四片叶子的 206 顶点树。第 838–846 行把该树的子树多项式写成 z·F(z)。第 797–836 行用矩形 Rouché 比较得到 F 的零点。独立重算核实第 583–587 行的三条高斯整数系数界与第 747–761 行的严格圆盘包含。第 848–859 行给出该树的根满足 |z+1/2|<1/2，并以合取的第一项推出 ¬Conjecture42。该根同时满足冻结的外界，因为外半径严格大于 1/2。https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S3/Combinatorics/Graph/SubtreePolynomial/BrownMolConjecture42Refutation.lean#L848-L859\n\n论文第 8 页定理 2.5 证明统一界 |z|≤1+∛3，并指出 K₁,₃ 是唯一有根达到该圆周的树，按同构计。取 n=4，原点圆盘的正实端点与 −1/2 的距离为 3/2+∛3，超过冻结外半径 1/2+∛3，因而定理的圆盘约束本身不足以推出外界。第 13 页猜想 4.1 的 |z|≤1+(n−1)^(1/(n−1)) 由冻结外界及三角不等式推出。两条原点界的角色分别是已证的统一界和较弱的阶数相关猜想。https://arxiv.org/pdf/1810.08655v1#page=8 https://arxiv.org/pdf/1810.08655v1#page=13 https://arxiv.org/pdf/1810.08655v1#page=14\n\n固定材料支持登记的双语陈述、原始出处和已知否证的适用范围。所引后解完整处理内界与环域合取的否证。固定材料中没有覆盖全部 n≥2 的外界证明，也没有违反外界的根见证。评审的文献结论限于所交固定原件。",
+  "source_digest": "ab5860748538552460c88ceeac1407a7367ce455c9f85250cbdc6d5db71f96c5",
+  "target_id": "proposition"
+}

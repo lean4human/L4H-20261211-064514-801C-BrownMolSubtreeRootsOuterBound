@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The tree $T$ is simple and undirected",
+      "id": "finite-tree",
+      "lean_fragment": "∀ {V : Type} [Fintype V] (G : SimpleGraph V), G.IsTree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "of order $n\\ge 2$",
+      "id": "order-at-least-two",
+      "lean_fragment": "2 ≤ Fintype.card V →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each nonempty connected induced vertex subset contributes once.",
+      "id": "connected-induced-subsets",
+      "lean_fragment": "let connectedSubsets := {s : Finset V // (G.induce (↑s : Set V)).Connected}\n      letI : Fintype connectedSubsets := Fintype.ofFinite connectedSubsets",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\Phi_T(x)=\\sum_{k=1}^{n}s_k(T)x^k.$$",
+      "id": "subtree-polynomial",
+      "lean_fragment": "let subtreePolynomial : Polynomial ℂ :=\n        ∑ s : connectedSubsets, Polynomial.X ^ s.val.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every $z\\in\\mathbb{C}$ satisfying $\\Phi_T(z)=0$",
+      "id": "complex-roots",
+      "lean_fragment": "∀ z : ℂ,\n      let connectedSubsets := {s : Finset V // (G.induce (↑s : Set V)).Connected}\n      letI : Fintype connectedSubsets := Fintype.ofFinite connectedSubsets\n      let subtreePolynomial : Polynomial ℂ :=\n        ∑ s : connectedSubsets, Polynomial.X ^ s.val.card\n      subtreePolynomial.eval z = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\left|z+\\frac{1}{2}\\right|\\le \\frac{1}{2}+(n-1)^{1/(n-1)}.$$",
+      "id": "translated-outer-radius",
+      "lean_fragment": "let m : ℝ := ((Fintype.card V - 1 : ℕ) : ℝ)\n        ‖z + (1 / 2 : ℂ)‖ ≤ (1 / 2 : ℝ) + Real.rpow m (1 / m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5ef87abcec9d4da3ccf543a5f394f8f43d5f989a",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether every complex root of the subtree polynomial of every finite tree of order at least two lies in Brown and Mol’s closed outer disk. It records the right-hand inequality of Conjecture 4.2 as a standalone question. The earlier origin-centered conjecture follows from this inequality by the triangle inequality.",
+      "credit": "Jason I. Brown and Lucas Mol defined the polynomial and proposed the bound in arXiv:1810.08655v1, dated 19 October 2018. TrureTuring supplied a 206-vertex counterexample to the full annulus through a strict violation of its inner bound. The fixed sources supply no complete proof or counterexample for the outer inequality.",
+      "motivation": "Brown and Mol observed that complex subtree roots cluster roughly around negative one half. They conjectured an outer radius around that center depending on the number of vertices.",
+      "statement": "For a finite tree $T$ of order $n$, let $s_k(T)$ count the $k$-vertex subsets of $T$ that induce connected subgraphs. Define its subtree polynomial by\n$$\\Phi_T(x)=\\sum_{k=1}^{n}s_k(T)x^k.$$\n\nDoes the following inequality hold for every finite tree $T$ of order $n\\ge 2$ and every $z\\in\\mathbb{C}$ satisfying $\\Phi_T(z)=0$?\n$$\\left|z+\\frac{1}{2}\\right|\\le \\frac{1}{2}+(n-1)^{1/(n-1)}.$$",
+      "title": "Brown and Mol’s Outer Bound for Subtree Roots"
+    },
+    "zh": {
+      "contribution": "题目询问每棵至少有两个顶点的有限树，其子树多项式的每个复根是否都落在 Brown 与 Mol 给出的闭外圆盘内。题目单独登记猜想 4.2 的右侧不等式。由三角不等式，该界可推出前一条以原点为圆心的阶数相关猜想。https://arxiv.org/pdf/1810.08655v1#page=13",
+      "credit": "子树多项式定义和外界归于 Jason I. Brown 与 Lucas Mol，见 2018 年 10 月 19 日的 arXiv 第一版。TrureTuring 给出 206 顶点树的严格内界反例，从而否证完整环域猜想。固定引文中未见外界的完整证明或反例。https://arxiv.org/pdf/1810.08655v1#page=1",
+      "motivation": "Brown 与 Mol 发现复子树根大致围绕负二分之一分布，并猜测以该点为圆心的外圆半径随顶点数变化。",
+      "statement": "对一棵有 $n$ 个顶点的有限树 $T$，记 $s_k(T)$ 为诱导出连通子图的 $k$ 元顶点子集数。定义其子树多项式为\n$$\\Phi_T(x)=\\sum_{k=1}^{n}s_k(T)x^k.$$\n\n问对每棵满足 $n\\ge 2$ 的有限树 $T$ 和每个满足 $\\Phi_T(z)=0$ 的复数 $z\\in\\mathbb{C}$，下式是否恒成立？\n$$\\left|z+\\frac{1}{2}\\right|\\le \\frac{1}{2}+(n-1)^{1/(n-1)}.$$",
+      "title": "Brown 与 Mol 提出的子树多项式根的平移外界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-064514-801C-BrownMolSubtreeRootsOuterBound",
+  "review_scope": {
+    "boundary_cases": "n=2 时 m=1，二顶点单边树的根 −2 取到半径 3/2。每棵树都有根 0，其平移模长为 1/2。闭圆盘边界由 ≤ 纳入。",
+    "correspondence": {
+      "conclusion": "复范数给出相对于 −1/2 的距离，半径为 1/2 加上 n−1 的正实 (n−1) 次方根。",
+      "correspondence": "冻结登记的双语陈述显示公式相同。英文陈述和假设见冻结 README，登记 Lean 字段与冻结 Target.lean 逐字节一致。有限子集、连通性、求值前提和实数半径均与右侧分支对应。",
+      "definitions": "第 1 节第 1 页按阶数计数连通诱导子图。冻结目标把每个非空连通诱导顶点集 s 计入一次 X^|s|。https://arxiv.org/pdf/1810.08655v1#page=1",
+      "hypotheses": "V 有限，G 是 V 上的无向简单树，n=Fintype.card V≥2，z 为任一满足 Φ_T(z)=0 的复数。",
+      "reviewer": "site-review-qphxkLHpZuxJlvVKUKeivdIULPv4MliG4YT0mARbl4A",
+      "scope": "登记单独提出原猜想的外界，沿用作者的完整量词。论文定理 2.5 给出统一的原点圆盘界，猜想 4.1 给出由本目标蕴含的阶数相关原点圆盘界。TrureTuring 引文完整否证环域及其内界分支。外界的完整结论超出这些已核实结果的适用范围。https://arxiv.org/pdf/1810.08655v1#page=8 https://arxiv.org/pdf/1810.08655v1#page=13 https://arxiv.org/pdf/1810.08655v1#page=14 https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S3/Combinatorics/Graph/SubtreePolynomial/BrownMolConjecture42Refutation.lean#L848-L859",
+      "source_statement": "Brown 与 Mol 的 arXiv:1810.08655v1 第 4 节第 14 页猜想 4.2 提出 1/2 ≤ |z+1/2| ≤ 1/2+(n−1)^(1/(n−1))，其中 T 是 n≥2 阶的树，z 是任一子树根。https://arxiv.org/pdf/1810.08655v1#page=14"
+    },
+    "dependencies": "冻结目标直接导入 Mathlib，使用有限类型、有限集合、简单图连通性、复多项式求值、复范数和 Real.rpow。TrureTuring 在独立文件中通过矩形上的 Rouché 定理和精确高斯整数证书定位内界反例。此次为固定原件的静态来源与命题核对。",
+    "domains": "Fintype V 建模有限顶点域，SimpleGraph V 建模简单无向图。多项式及其求值使用 ℂ，顶点数和子集阶数使用 ℕ，范数及半径使用 ℝ。",
+    "nonvacuity": "所有 n≥2 都有路径树，所有这类树的多项式均有根 0，二顶点树还提供一个非零等号根。",
+    "preparer": "site-publication-5ef87abcec9d4da3ccf543a5f394f8f43d5f989a",
+    "reviewer": "site-review-qphxkLHpZuxJlvVKUKeivdIULPv4MliG4YT0mARbl4A",
+    "source_sha256": "ab5860748538552460c88ceeac1407a7367ce455c9f85250cbdc6d5db71f96c5",
+    "target_digest": "1c9015265b1dda3e16dec877babe190d6b57ed7571e82559110f0bce19dba0d7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jason I. Brown",
+      "Lucas Mol"
+    ],
+    "locator": "The upper inequality in Conjecture Four dot Two, Section Four, page fourteen. The subtree polynomial is defined in Section One, page one.",
+    "path": "README.md",
+    "prior_credit": "Brown and Mol state this outer bound as part of their annulus conjecture and report checking the annulus through order eighteen. TrureTuring refutes the full annulus conjecture using a root that violates the inner bound.",
+    "revision": "5ef87abcec9d4da3ccf543a5f394f8f43d5f989a",
+    "sha256": "ab5860748538552460c88ceeac1407a7367ce455c9f85250cbdc6d5db71f96c5"
+  },
+  "source_digest": "ab5860748538552460c88ceeac1407a7367ce455c9f85250cbdc6d5db71f96c5",
+  "sources": {
+    "README.md": {
+      "sha256": "ab5860748538552460c88ceeac1407a7367ce455c9f85250cbdc6d5db71f96c5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ {V : Type} [Fintype V] (G : SimpleGraph V), G.IsTree → 2 ≤ Fintype.card V →\n    ∀ z : ℂ,\n      let connectedSubsets := {s : Finset V // (G.induce (↑s : Set V)).Connected}\n      letI : Fintype connectedSubsets := Fintype.ofFinite connectedSubsets\n      let subtreePolynomial : Polynomial ℂ :=\n        ∑ s : connectedSubsets, Polynomial.X ^ s.val.card\n      subtreePolynomial.eval z = 0 →\n        let m : ℝ := ((Fintype.card V - 1 : ℕ) : ℝ)\n        ‖z + (1 / 2 : ℂ)‖ ≤ (1 / 2 : ℝ) + Real.rpow m (1 / m)\n",
+    "state": "preparing",
+    "target_digest": "1c9015265b1dda3e16dec877babe190d6b57ed7571e82559110f0bce19dba0d7"
+  },
+  "target_id": "proposition"
+}
